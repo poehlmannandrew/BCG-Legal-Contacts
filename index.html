@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BCG Legal Team Contacts</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f0f2f5;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 480px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+  }
+
+  .card-header {
+    background: #006747;
+    padding: 28px 28px 22px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 8px;
+  }
+
+  .card-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.3;
+    margin-bottom: 18px;
+  }
+
+  /* Dropdown */
+  .system-selector-wrap {
+    position: relative;
+  }
+
+  .system-selector-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 6px;
+  }
+
+  .system-selector {
+    width: 100%;
+    appearance: none;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 36px 10px 12px;
+    cursor: pointer;
+    outline: none;
+    transition: background 0.15s;
+  }
+
+  .system-selector:hover {
+    background: rgba(255,255,255,0.22);
+  }
+
+  .system-selector option {
+    background: #006747;
+    color: #ffffff;
+  }
+
+  .selector-arrow {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    pointer-events: none;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* Contacts */
+  .contacts {
+    padding: 8px 0 16px;
+  }
+
+  .contact-row {
+    padding: 18px 28px;
+    border-bottom: 1px solid #f0f2f5;
+  }
+
+  .contact-row:last-child {
+    border-bottom: none;
+  }
+
+  .role {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: #006747;
+    margin-bottom: 5px;
+  }
+
+  .name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+  }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+
+  .btn-call {
+    background: #006747;
+    color: #ffffff;
+  }
+
+  .btn-call:hover { background: #005238; }
+
+  .btn-email {
+    background: #f0f2f5;
+    color: #1a1a1a;
+  }
+
+  .btn-email:hover { background: #e2e6eb; }
+
+  /* Coming soon state */
+  .coming-soon {
+    padding: 40px 28px;
+    text-align: center;
+    color: #aaa;
+    font-size: 14px;
+    display: none;
+  }
+
+  .coming-soon-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+
+  .coming-soon p {
+    line-height: 1.5;
+  }
+
+  .card-footer {
+    background: #f8f9fa;
+    border-top: 1px solid #f0f2f5;
+    padding: 14px 28px;
+    font-size: 11px;
+    color: #999;
+    text-align: center;
+    letter-spacing: 0.02em;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="card-header">
+    <div class="eyebrow">BCG Legal Team</div>
+    <div class="card-title">Key Legal Contacts</div>
+    <div class="system-selector-wrap">
+      <div class="system-selector-label">Select your system</div>
+      <select class="system-selector" id="systemSelect" onchange="renderContacts()">
+      </select>
+      <svg class="selector-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </div>
+
+  <div class="contacts" id="contactsContainer"></div>
+  <div class="coming-soon" id="comingSoon">
+    <div class="coming-soon-icon">🔜</div>
+    <p>Contacts for this system are coming soon.</p>
+  </div>
+
+  <div class="card-footer">BCG Legal · Confidential</div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+//  CONTACT DATA
+//  To add a new system: copy one of the blocks
+//  below and fill in the details.
+//  Set contacts: [] and comingSoon: true if not
+//  ready yet.
+// ─────────────────────────────────────────────
+const SYSTEMS = [
+  {
+    name: "Northeast System",
+    contacts: [
+      { role: "Client Contracting",          name: "Elizabeth Henry", phone: "+14692753235", email: "Henry.Elizabeth@bcg.com" },
+      { role: "Employment / People Matter",  name: "Anne Kinnane",   phone: "+16178167824", email: "Kinnane.Anne@bcg.com" },
+      { role: "AI / RAI Topic",              name: "Josh Singer",    phone: "+13016333397", email: "Singer.Josh@bcg.com" },
+      { role: "Supplier / Vendor",           name: "Alex Aferiat",   phone: "+18572727138", email: "Aferiat.Alex@bcg.com" },
+      { role: "Regulatory / Compliance",     name: "Matt Manning",   phone: "+16177945089", email: "Manning.Matt@bcg.com" },
+    ]
+  },
+  { name: "Southeast System",  contacts: [], comingSoon: true },
+  { name: "Midwest System",    contacts: [], comingSoon: true },
+  { name: "Southwest System",  contacts: [], comingSoon: true },
+  { name: "West System",       contacts: [], comingSoon: true },
+];
+
+// ─────────────────────────────────────────────
+//  RENDERING — no need to edit below this line
+// ─────────────────────────────────────────────
+const phoneIcon = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>`;
+const emailIcon = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`;
+
+function populateDropdown() {
+  const select = document.getElementById('systemSelect');
+  SYSTEMS.forEach((sys, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = sys.name;
+    select.appendChild(opt);
+  });
+}
+
+function renderContacts() {
+  const idx = document.getElementById('systemSelect').value;
+  const system = SYSTEMS[idx];
+  const container = document.getElementById('contactsContainer');
+  const comingSoon = document.getElementById('comingSoon');
+
+  if (system.comingSoon || system.contacts.length === 0) {
+    container.innerHTML = '';
+    comingSoon.style.display = 'block';
+    return;
+  }
+
+  comingSoon.style.display = 'none';
+  container.innerHTML = system.contacts.map(c => `
+    <div class="contact-row">
+      <div class="role">${c.role}</div>
+      <div class="name">${c.name}</div>
+      <div class="actions">
+        <a class="btn btn-call" href="tel:${c.phone}">${phoneIcon} Call</a>
+        <a class="btn btn-email" href="https://outlook.office.com/mail/deeplink/compose?to=${c.email}" target="_blank">${emailIcon} Email</a>
+      </div>
+    </div>
+  `).join('');
+}
+
+populateDropdown();
+renderContacts();
+</script>
+</body>
+</html>
